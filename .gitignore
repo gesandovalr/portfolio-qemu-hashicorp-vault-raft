@@ -2,3 +2,5 @@ secrets/
 .vault_pass
 .ansible
 .Tofu/terraform.tfstate.*
+Tofu/terraform.tfstate
+Tofu/terraform.tfstate.backup
