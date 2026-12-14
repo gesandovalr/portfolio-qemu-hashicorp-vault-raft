@@ -5,3 +5,4 @@ secrets/
 .Tofu/terraform.tfstate.*
 Tofu/terraform.tfstate
 Tofu/terraform.tfstate.backup
+
