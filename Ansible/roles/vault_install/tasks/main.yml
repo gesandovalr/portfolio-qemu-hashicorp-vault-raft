@@ -1,6 +1,6 @@
 ---
   - name: read secrets
-    include_vars: ".secrets/secrets.yml"
+    include_vars: "/secrets/.secrets.yml"
 
   - name: install vault
     ansible.builtin.dnf:
