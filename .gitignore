@@ -5,3 +5,6 @@ secrets/
 .Tofu/terraform.tfstate.*
 Tofu/terraform.tfstate
 Tofu/terraform.tfstate.backup
+Ansible/buffer/tls_ca.pem
+Ansible/buffer/tls.crt
+Ansible/buffer/tls.key
