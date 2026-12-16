@@ -1,6 +1,6 @@
 ---
   - name: read secrets
-    include_vars: "/secrets/secrets.yml"
+    include_vars: "secrets/.secrets.yml"
 
   - name: install vault
     ansible.builtin.dnf:
@@ -11,19 +11,19 @@
     template:
       src: templates/kvnode01_vault_hcl.j2
       dest: "/etc/vault.d/vault.hcl"
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
   
   - name: Add J2 template vault
     template:
       src: templates/kvnode02_vault_hcl.j2
       dest: "/etc/vault.d/vault.hcl"
-    when: ansible_hostname in var_group['node_02_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_02_fqdn']
 
   - name: Add J2 template vault
     template:
       src: templates/kvnode03_vault_hcl.j2
       dest: "/etc/vault.d/vault.hcl"
-    when: ansible_hostname in var_group['node_03_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_03_fqdn']
 
   - name: Change file ownership for vault data directory, group and permissions for vault data directory
     ansible.builtin.file:
@@ -81,4 +81,4 @@
   - name: Initialize Vault operator
     shell: vault operator init | tee /opt/vault/init.file
     register: vault_init_results
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']

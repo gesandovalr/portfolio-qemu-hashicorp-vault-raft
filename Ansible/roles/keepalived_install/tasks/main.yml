@@ -21,19 +21,19 @@
     template:
       src: templates/keepalived.conf-h1.j2
       dest: "/etc/keepalived/keepalived.conf"
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
 
   - name: Add J2 template for Keepalived
     template:
       src: templates/keepalived.conf-h2.j2
       dest: "/etc/keepalived/keepalived.conf"
-    when: ansible_hostname in var_group['node_02_fqdn']
-  
+    when: ansible_facts['hostname'] in var_group ['node_02_fqdn']
+
   - name: Add J2 template for Keepalived
     template:
       src: templates/keepalived.conf-h3.j2
       dest: "/etc/keepalived/keepalived.conf"
-    when: ansible_hostname in var_group['node_03_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_03_fqdn']
 
   - name: Add Rich Rule VRRP Firewall
     ansible.posix.firewalld:

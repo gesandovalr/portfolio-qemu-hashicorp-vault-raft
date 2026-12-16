@@ -4,7 +4,7 @@
     community.crypto.openssl_privatekey:
       size: 2048
       path: /opt/vault/tls/tls.key
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
 
 ### Generate Request
   - name: Create certificate signing request (CSR) for new certificate
@@ -41,7 +41,7 @@
         - digitalSignature
       key_usage_critical: true
     register: ca_csr
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
 
 ### Create Self signed certificate from CSR
   - name: Create self-signed CA certificate from CSR
@@ -52,7 +52,7 @@
       privatekey_path: /opt/vault/tls/tls.key
       selfsigned_not_after: +3650d  # valid for 10 years
       selfsigned_not_before: "-1d"  # valid since yesterday
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
 
  ### Create a Request
   - name: Create certificate signing request (CSR) for client certificate
@@ -82,7 +82,7 @@
         - "DNS:{{var_group.hashicorp_cluster_name}}"
         - "DNS:*.{{var_group.domain_fqdn}}"
     register: tls_ca
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
 
 ### Create Self signed certificate from CSR
   - name: Sign certificate with our CA
@@ -94,4 +94,4 @@
       ownca_privatekey_path: /opt/vault/tls/tls.key
       ownca_not_after: +3650d  # valid for 10 years
       ownca_not_before: "-1d"  # valid since yesterday
-    when: ansible_hostname in var_group['node_01_fqdn']
+    when: ansible_facts['hostname'] in var_group ['node_01_fqdn']
